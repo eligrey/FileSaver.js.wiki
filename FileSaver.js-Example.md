@@ -1,3 +1,4 @@
+<script>
       function SaveAsFile(t,f,m) {
             try {
                 var b = new Blob([t],{type:m});
@@ -6,3 +7,7 @@
                 window.open("data:"+m+"," + encodeURIComponent(t), '_blank','');
             }
         }
+
+SaveAsFile("text","filename.txt","text/plain;charset=utf-8");
+
+</script>
