@@ -1,3 +1,4 @@
+```javascript
 <script>
       function SaveAsFile(t,f,m) {
             try {
@@ -10,4 +11,4 @@
 
 SaveAsFile("text","filename.txt","text/plain;charset=utf-8");
 
-</script>
+</script>```
