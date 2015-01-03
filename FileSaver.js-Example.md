@@ -1,4 +1,5 @@
 ```javascript
+<script src="http://cdn.jsdelivr.net/g/filesaver.js"></script>
 <script>
       function SaveAsFile(t,f,m) {
             try {
