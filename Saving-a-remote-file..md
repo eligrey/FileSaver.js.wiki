@@ -24,7 +24,7 @@ Content-Disposition: attachment; filename="filename.jpg" filename*="filename.jpg
 > **filename**<br>
 >>Is followed by a string containing the original name of the file transmitted. The filename is always optional and must not be used blindly by the application: path information should be stripped, and conversion to the server file system rules should be done. This parameter provides mostly indicative information. When used in combination with Content-Disposition: attachment, it is used as the default filename for an eventual 'Save As" dialog presented to the user.
 >
-> **filename**<br>
+> **filename***<br>
 >>The parameters "filename" and "filename*" differ only in that "filename*" uses the encoding defined in [RFC 5987](https://tools.ietf.org/html/rfc5987). When both "filename" and "filename*" are present in a single header field value, "filename*" is preferred over "filename" when both are present and understood.
 
 # Using a form element (Other then GET methods)
