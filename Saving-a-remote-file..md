@@ -79,6 +79,11 @@ xhr.send()
   <summary>Fetch API</summary>
 
 ```js
+// ES7
+const res = await fetch(url)
+const blob = await res.blob()
+saveAs(blob, fileName)
+
 // ES6
 fetch(url)
   .then(res => res.blob())
