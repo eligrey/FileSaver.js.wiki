@@ -1,5 +1,3 @@
-# TOC
-
 FileSaver is built for saving client side generated content, but if the content is coming from a server then there is different ways to achieve the goal of saving the file downloaded from the cloud. 
 
 - [Using Http Header](#using-http-header)
