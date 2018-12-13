@@ -2,7 +2,7 @@ FileSaver is built for saving client side generated content, but if the content 
 
 - [Using Http Header](#using-http-header)
     + [Directives](#directives)
-- [Using a form element (Other then GET methods)](#using-a-form-element-other-then-get-methods)
+- [Using a form element (Other than GET methods)](#using-a-form-element-other-then-get-methods)
 - [Using `a[download]`](#using-adownload)
     + [Notes:](#notes)
 - [Using Ajax + FileSaver](#using-ajax--filesaver)
