@@ -28,7 +28,7 @@ Content-Disposition: attachment; filename="filename.jpg" filename*="filename.jpg
 # Using a form element (Other then GET methods)
 
 If the file is generated using a POST request you may think you would need to use ajax to complete the request and then download the result that you have buffered up in the memory while creating your Blob.<br>
-That is a waist of time and memory. You can accomplish it with a regular `<form>` submission and then respond with a `content-disposition` attachment header. Ajax/JS isn't the solution to everything. It would be better to create a hidden form + fields and submit it using javascript then using ajax.
+That is a waste of time and memory. You can accomplish it with a regular `<form>` submission and then respond with a `content-disposition` attachment header. Ajax/JS isn't the solution to everything. It would be better to create a hidden form + fields and submit it using javascript then using ajax.
 
 # Using `a[download]`
 
