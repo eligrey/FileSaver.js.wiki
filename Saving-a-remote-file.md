@@ -25,7 +25,7 @@ Content-Disposition: attachment; filename="filename.jpg" filename*="filename.jpg
 > **filename***<br>
 >>The parameters "filename" and "filename*" differ only in that "filename*" uses the encoding defined in [RFC 5987](https://tools.ietf.org/html/rfc5987). When both "filename" and "filename*" are present in a single header field value, "filename*" is preferred over "filename" when both are present and understood.
 
-# Using a form element (Other then GET methods)
+# Using a form element (Other than GET methods)
 
 If the file is generated using a POST request you may think you would need to use ajax to complete the request and then download the result that you have buffered up in the memory while creating your Blob.<br>
 That is a waste of time and memory. You can accomplish it with a regular `<form>` submission and then respond with a `content-disposition` attachment header. Ajax/JS isn't the solution to everything. It would be better to create a hidden form + fields and submit it using javascript then using ajax.
