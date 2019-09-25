@@ -102,7 +102,7 @@ fetch(url)
 </details>
 
 <details>
-  <summary>Angulars $http</summary>
+  <summary>Angulars 1.x $http</summary>
 
 ```js
 $http({
@@ -111,6 +111,39 @@ $http({
 }).then(function(response) {
   saveAs(response.data, fileName)
 })
+```
+
+</details>
+
+
+<details>
+  <summary>Angulars http</summary>
+
+```ts
+import {ResponseContentType } from '@angular/http'
+
+@Injectable()
+export class AngularService {
+
+    constructor(private http: Http) {}
+
+    download(model: MyModel) { //get file from service
+        this.http.post("http://localhost/a2/pdf.php", JSON.stringify(model), {
+            method: RequestMethod.Post,
+            responseType: ResponseContentType.Blob,
+            headers: new Headers({'Content-Type', 'application/x-www-form-urlencoded'})
+        }).subscribe(
+            response => { // download file
+                var blob = new Blob([response.blob()], {type: 'application/pdf'});
+                var filename = 'file.pdf';
+                saveAs(blob, filename);
+            },
+            error => {
+                console.error(`Error: ${error.message}`);
+            }
+        );
+    }
+}
 ```
 
 </details>
