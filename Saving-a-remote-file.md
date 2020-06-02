@@ -11,7 +11,7 @@ FileSaver is built for saving client side generated content, but if the content 
 
 # Using Http Header
 
-`Content-Disposition` attachment header is the best preferred way to download files from the browser. It has better cross browser compatible, won't have any memory limit and it doesn't require any JavaScript.
+`Content-Disposition` attachment header is the best preferred way to download files from the browser. It has better cross browser compatibility, won't have any memory limit and it doesn't require any JavaScript.
 
 ```
 Content-Disposition: attachment; filename="filename.jpg"; filename*="filename.jpg"
