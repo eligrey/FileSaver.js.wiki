@@ -31,10 +31,13 @@ Content-Length: <size in bytes>
 > **filename***<br>
 >>The parameters "filename" and "filename*" differ only in that "filename*" uses the encoding defined in [RFC 5987](https://tools.ietf.org/html/rfc5987). When both "filename" and "filename*" are present in a single header field value, "filename*" is preferred over "filename" when both are present and understood.
 
-# Using a form element (Other than GET methods)
+When saving remote file then you can't fetch it with AJAX. For a download to begin it has to be navigated to so the browser can do their thing. when using ajax then you take control over it instead.
 
-If the file is generated using a POST request you may think you would need to use ajax to complete the request and then download the result that you have buffered up in the memory while creating your Blob.<br>
-That is a waste of time and memory. You can accomplish it with a regular `<form>` submission and then respond with a `content-disposition` attachment header. Ajax/JS isn't the solution to everything. It would be better to create a hidden form + fields and submit it using javascript then using ajax.
+# Using a form element (to upload data and using other http methods)
+
+If the file is generated using a POST request or that you have to upload something that needs to be converted. then you might think that you can't just navigate to the resource but you can actually use a simple `<form>` element to change the http method and the change tre encoding do both upload and download files that needs to be converted at the same time.
+
+if you had use AJAX to request a Blob and created a objectURL then you have lost their ability to see a download progress or giving them a way to cancel the download 
 
 # Using `a[download]`
 
@@ -56,10 +59,11 @@ a better way to save it directly to the hard drive would be to use the `a[downlo
 ### background
 If for some reason you need some headers (like authentication) for downloading the remote file. Then ajax will probably be the only way forward. Same goes if download attribute isn't supported in the browser you are targeting or content-disposition could not be added from the back-end server.
 
-One way you could add request headers and modify the response header to include the content-disposition header is  through Service Worker but I guess nearly newbody would go that route. Unless you use [StreamSaver.js](https://github.com/jimmywarting/StreamSaver.js) which is the core method of saving large files as a stream. but i won't go in to that, it requires the page to be https and have support for service workers.
+One way you could add request headers and modify the response header to include the content-disposition header is through Service Worker but I guess not everybody will go that extra mile. Unless you use [StreamSaver.js](https://github.com/jimmywarting/StreamSaver.js) which is the core method of how StreamSaver works. it basically mimics what a server have to do to save a file
 
-The important thing in all request is to get the response as a blob. If you try to get the content they way you usually dose with text responses.
-This tells the browser not to parse the text content, and to let the bytes pass through unprocessed.
+An important thing in all request is to get the response as a blob. Don't construct a Blob afterwards, set the [responseType](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType) to Blob or use the `.blob()` instead of `.text()` in fetch
+
+When you use blob it tells the browser not to parse the text content, and to let the bytes pass through unprocessed.
 Creating a blob from textContent is problematic if downloading binary data
 
 
