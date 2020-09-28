@@ -38,11 +38,11 @@ That is a waste of time and memory. You can accomplish it with a regular `<form>
 
 # Using `a[download]`
 
-If you have no way to add the `content-disposition` attachment header
-a better way to save it directly to the hard drive would be to use the download attribute
+If you have no way to add change the response headers
+a better way to save it directly to the hard drive would be to use the `a[download]` attribute
 
 ```html
-<a href="uploads/screenshot.png" download="cat.png">download cat.png</a>
+<a href="uploads/cat.png" download="cat.png">download cat.png</a>
 ```
 
 > This attribute instructs browsers to download a URL instead of navigating to it, so the user will be prompted to save it as a local file. If the attribute has a value, it is used as the pre-filled file name in the Save prompt (the user can still change the file name if they want). There are no restrictions on allowed values, though / and \ are converted to underscores. Most file systems limit some punctuation in file names, and browsers will adjust the suggested name accordingly.
