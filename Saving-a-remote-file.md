@@ -13,8 +13,14 @@ FileSaver is built for saving client side generated content, but if the content 
 
 `Content-Disposition` attachment header is the best preferred way to download files from the browser. It has better cross browser compatibility, won't have any memory limit and it doesn't require any JavaScript.
 
+`Content-Type: application/octet-stream` makes the browser incompatible to render the page so the fallback solution for browsers is to save the resource.
+
+`Content-Length` is optional and using it will let the user how much there is left in a progress bar.
+
 ```
+Content-Type: 'application/octet-stream; charset=utf-8'
 Content-Disposition: attachment; filename="filename.jpg"; filename*="filename.jpg"
+Content-Length: <size in bytes>
 ```
 
 ### Directives
